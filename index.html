@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vijay Calculator</title>
+  <style>
+    body {
+      background: #000;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      position: relative;
+      width: 320px;
+      padding: 20px;
+      border-radius: 20px;
+      background-image: url('https://wallpapercave.com/wp/wp8705494.jpg');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+      overflow: hidden;
+    }
+
+    .calculator::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6); /* dark overlay */
+      z-index: 0;
+      border-radius: 20px;
+    }
+
+    .calculator * {
+      position: relative;
+      z-index: 1;
+    }
+
+    #display {
+      width: 100%;
+      height: 60px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 28px;
+      text-align: right;
+      border: none;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      padding: 10px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      height: 60px;
+      border-radius: 50%;
+      border: none;
+      font-size: 18px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .wide {
+      grid-column: span 2;
+      border-radius: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <input type="text" id="display" readonly>
+
+    <div class="buttons">
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="backspace()">←</button>
+      <button onclick="sqrt()">√</button>
+      <button onclick="appendValue('/')">/</button>
+
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button onclick="appendValue('*')">*</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button onclick="appendValue('-')">-</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button onclick="appendValue('+')">+</button>
+
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+      <button onclick="calculate()">=</button>
+      <button onclick="percentage()">%</button>
+
+      <button class="wide" onclick="calculateSI()">S.I</button>
+      <button class="wide" onclick="showDiag()">Diag</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+
+    function appendValue(val) {
+      display.value += val;
+    }
+
+    function clearDisplay() {
+      display.value = '';
+    }
+
+    function backspace() {
+      display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+      try {
+        display.value = eval(display.value);
+      } catch {
+        display.value = 'Error';
+      }
+    }
+
+    function sqrt() {
+      try {
+        display.value = Math.sqrt(eval(display.value));
+      } catch {
+        display.value = 'Error';
+      }
+    }
+
+    function percentage() {
+      try {
+        display.value = eval(display.value) / 100;
+      } catch {
+        display.value = 'Error';
+      }
+    }
+
+    // Simple Interest = (P × R × T) / 100
+    function calculateSI() {
+      const input = prompt("Enter Principal, Rate, Time (comma-separated):\nExample: 1000,5,2");
+      if (input) {
+        const [p, r, t] = input.split(',').map(Number);
+        if (!isNaN(p) && !isNaN(r) && !isNaN(t)) {
+          const si = (p * r * t) / 100;
+          display.value = si;
+        } else {
+          display.value = 'Invalid';
+        }
+      }
+    }
+
+    // Diagonal elements from square matrix
+    function showDiag() {
+      const input = prompt("Enter matrix (comma-separated rows, use ; to separate rows):\nExample: 1,2,3;4,5,6;7,8,9");
+      if (input) {
+        const rows = input.split(';').map(row => row.split(',').map(Number));
+        const diag = rows.map((row, i) => row[i]).join(', ');
+        display.value = `Diag: ${diag}`;
+      }
+    }
+  </script>
+
+</body>
+</html>
